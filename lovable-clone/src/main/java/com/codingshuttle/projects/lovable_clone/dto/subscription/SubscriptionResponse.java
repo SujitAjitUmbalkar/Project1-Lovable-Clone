@@ -6,7 +6,7 @@ public record SubscriptionResponse
         (
                 PlanResponse plan,
                 String status,
-                Instant periodEnd,
+                Instant currentPeriodEnd,
                 Long tokensUsedThisCycle
         )
 {
