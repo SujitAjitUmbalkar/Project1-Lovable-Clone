@@ -15,6 +15,7 @@ import com.codingshuttle.projects.lovable_clone.repository.ProjectRepository;
 import com.codingshuttle.projects.lovable_clone.repository.UserRepository;
 import com.codingshuttle.projects.lovable_clone.security.AuthUtils;
 import com.codingshuttle.projects.lovable_clone.service.ProjectService;
+import com.codingshuttle.projects.lovable_clone.service.SubscriptionService;
 import jakarta.transaction.Transactional;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -38,11 +39,17 @@ public class ProjectServiceImpl implements ProjectService
     ProjectMapper projectMapper;
     ProjectMemberRepository projectMemberRepository;
     AuthUtils authUtils;
+    SubscriptionService subscriptionService;
 
     @Override
     public ProjectResponse createProject(ProjectRequest request)
     {
         Long userId = authUtils.getCurrentUserId();
+
+        if(!subscriptionService.canCreateNewProject())
+        {
+            throw new RuntimeException("User Cannot create new project with current plan , Upgrade plan now.");
+        }
 
 //        User owner = userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User", userId.toString()));
 

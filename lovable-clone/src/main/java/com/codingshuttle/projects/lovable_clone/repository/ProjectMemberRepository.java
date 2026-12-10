@@ -1,3 +1,4 @@
+
 package com.codingshuttle.projects.lovable_clone.repository;
 
 import com.codingshuttle.projects.lovable_clone.entity.ProjectMember;
@@ -12,15 +13,28 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ProjectMemberRepository extends JpaRepository<ProjectMember, ProjectMemberId>
+public interface ProjectMemberRepository
+        extends JpaRepository<ProjectMember, ProjectMemberId>
 {
-    // Added underscore '_' to properly navigate the composite key fields
     List<ProjectMember> findById_ProjectId(long projectId);
 
-    @Query("SELECT pm.projectRole FROM ProjectMember pm " +
-            "WHERE pm.id.projectId = :projectId AND pm.id.userId = :userId")
+    @Query("""
+            SELECT pm.projectRole FROM ProjectMember pm
+            WHERE pm.id.projectId = :projectId
+            AND pm.id.userId = :userId
+            """)
     Optional<ProjectRole> findRoleByProjectIdAndUserId(
             @Param("projectId") Long projectId,
             @Param("userId") Long userId
+    );
+
+    @Query("""
+            SELECT COUNT(pm) FROM ProjectMember pm
+            WHERE pm.id.userId = :userId
+            AND pm.projectRole = :role
+            """)
+    long countProjectsOwnedByUser(
+            @Param("userId") Long userId,
+            @Param("role") ProjectRole role
     );
 }
