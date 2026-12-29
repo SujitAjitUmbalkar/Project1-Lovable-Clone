@@ -23,7 +23,7 @@ public class FileController
     public ResponseEntity<List<FileNode>> getFileTree(@PathVariable long projectId)
     {
         Long userId = 1L;
-        return ResponseEntity.ok(projectFileService.getFileTree( projectId,userId));
+        return ResponseEntity.ok(projectFileService.getFileTree( projectId));
     }
 
     @GetMapping("/{*path}")     // all contents after / ( /api/projects/10/files/ ->  src/main/App.java
